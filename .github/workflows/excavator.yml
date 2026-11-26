@@ -13,9 +13,11 @@ jobs:
   excavate:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
+      # Pinned to commits (the tag or branch in the comment): this job may
+      # write to the bucket, so a moved tag must not change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Excavate
-        uses: ScoopInstaller/GithubActions@main
+        uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # main, 2026-08-24
         env:
           GITH_EMAIL: vasyagleba@gmail.com
           SKIP_UPDATED: "1"
